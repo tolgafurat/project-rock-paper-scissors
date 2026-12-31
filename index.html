@@ -1,31 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="script.js" defer></script>
-  <link rel="stylesheet" href="styles.css"> 
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="main">
-    <h1>Rock-Paper-Scissors</h1>
-    <img class="result-img" src="" alt="" style="display: none;">
-    <p class="info-para">Welcome to rock-paper-scissors. Choose one to start playing, first to 3 wins:</p>
-    <div class="buttons">
-      <button class="play-again" id="try again" style="display: none;">Play Again</button>
-      <button class="rock-btn" id="rock">Rock</button>
-      <button class="paper-btn" id="paper">Paper</button>
-      <button class="scissors-btn" id="scissors">Scissors</button>
-    </div>
-    <div class="images">
-      <img class="player-img" src="" alt="">
-      <img class="vs-img" src="" alt="">
-      <img class="computer-img" src="" alt="">  
-    </div>
-    <p class="result"></p>
-  </div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 
+  <main class="main">
+    <header class="header">
+      <h1 id="app-title">Rock-Paper-Scissors</h1>
+      <div class="controls">
+        <div class="target-group" role="group" aria-label="Target score">
+          <span class="control-label" id="target-label">First to:</span>
+          <button class="target-btn" type="button" data-target="3" aria-pressed="true">3</button>
+          <button class="target-btn" type="button" data-target="5" aria-pressed="false">5</button>
+          <button class="target-btn" type="button" data-target="10" aria-pressed="false">10</button>
+        </div>
+        <button class="control-btn" id="sound-toggle" type="button" aria-pressed="true">Sound: On</button>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="Current match score">
+      <div class="score-grid">
+        <div class="score-card score-card-player">
+          <span class="score-label" id="label-you">You</span>
+          <span class="score-value" id="player-score">0</span>
+          <div class="score-progress" aria-hidden="true">
+            <div class="score-progress-fill score-progress-player" id="player-progress"></div>
+          </div>
+        </div>
+        <div class="score-card score-card-tie">
+          <span class="score-label" id="label-ties">Ties</span>
+          <span class="score-value" id="tie-score">0</span>
+        </div>
+        <div class="score-card score-card-computer">
+          <span class="score-label" id="label-computer">Computer</span>
+          <span class="score-value" id="computer-score">0</span>
+          <div class="score-progress" aria-hidden="true">
+            <div class="score-progress-fill score-progress-computer" id="computer-progress"></div>
+          </div>
+        </div>
+      </div>
+      <p class="round-indicator" id="round-indicator">Round 0 • First to 3</p>
+    </section>
+
+    <img class="result-img hidden" alt="">
+
+    <p class="info-para" aria-live="polite" aria-atomic="true">Welcome to rock-paper-scissors. Choose one to start playing, first to 3 wins:</p>
+
+    <div class="buttons">
+      <button class="play-again hidden" id="play-again" type="button">
+        <span class="btn-text">Play Again</span>
+        <kbd class="btn-kbd">Enter</kbd>
+      </button>
+      <button class="choice-btn rock-btn" id="rock" data-choice="rock" type="button">
+        <img class="btn-icon" src="./media/rock.png" alt="">
+        <span class="btn-text">Rock</span>
+        <kbd class="btn-kbd">R</kbd>
+      </button>
+      <button class="choice-btn paper-btn" id="paper" data-choice="paper" type="button">
+        <img class="btn-icon" src="./media/paper.png" alt="">
+        <span class="btn-text">Paper</span>
+        <kbd class="btn-kbd">P</kbd>
+      </button>
+      <button class="choice-btn scissors-btn" id="scissors" data-choice="scissors" type="button">
+        <img class="btn-icon" src="./media/scissor.png" alt="">
+        <span class="btn-text">Scissors</span>
+        <kbd class="btn-kbd">S</kbd>
+      </button>
+    </div>
+
+    <section class="images hidden" aria-label="Current round choices">
+      <figure class="choice-card" id="player-card">
+        <figcaption id="arena-you">You</figcaption>
+        <img class="player-img" alt="">
+      </figure>
+      <img class="vs-img" src="./media/vs.png" alt="VS">
+      <figure class="choice-card" id="computer-card">
+        <figcaption id="arena-computer">Computer</figcaption>
+        <img class="computer-img" alt="">
+      </figure>
+    </section>
+
+    <div class="meta-panels">
+      <section class="panel stats-panel" aria-label="All-time statistics">
+        <div class="panel-header">
+          <h2 id="stats-heading">All-Time Stats</h2>
+          <button class="link-btn" id="reset-stats" type="button">Reset</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-wins">0</span>
+            <span class="stat-label" id="label-stat-wins">Won</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-losses">0</span>
+            <span class="stat-label" id="label-stat-losses">Lost</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-streak">0</span>
+            <span class="stat-label" id="label-stat-streak">Streak</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-best-streak">0</span>
+            <span class="stat-label" id="label-stat-best">Best</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-label="Round history">
+        <div class="panel-header">
+          <h2 id="history-heading">Round History</h2>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
