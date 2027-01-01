@@ -53,8 +53,6 @@
       <p class="round-indicator" id="round-indicator">Round 0 • First to 3</p>
     </section>
 
-    <img class="result-img hidden" alt="">
-
     <p class="info-para" aria-live="polite" aria-atomic="true">Welcome to rock-paper-scissors. Choose one to start playing, first to 3 wins:</p>
 
     <div class="buttons">
@@ -79,16 +77,19 @@
       </button>
     </div>
 
-    <section class="images hidden" aria-label="Current round choices">
-      <figure class="choice-card" id="player-card">
-        <figcaption id="arena-you">You</figcaption>
-        <img class="player-img" alt="">
-      </figure>
-      <img class="vs-img" src="./media/vs.png" alt="VS">
-      <figure class="choice-card" id="computer-card">
-        <figcaption id="arena-computer">Computer</figcaption>
-        <img class="computer-img" alt="">
-      </figure>
+    <section class="arena hidden" id="arena" aria-label="Current round choices">
+      <div class="arena-sides">
+        <div class="arena-side arena-side-player" id="player-card">
+          <span class="arena-who" id="arena-you">You</span>
+          <span class="arena-choice-badge" id="player-choice-badge"></span>
+        </div>
+        <img class="vs-img" src="./media/vs.png" alt="VS">
+        <div class="arena-side arena-side-computer" id="computer-card">
+          <span class="arena-who" id="arena-computer">Computer</span>
+          <span class="arena-choice-badge" id="computer-choice-badge"></span>
+        </div>
+      </div>
+      <div class="battle-stage" id="battle-stage" role="img" aria-label=""></div>
     </section>
 
     <div class="meta-panels">

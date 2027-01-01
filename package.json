@@ -1,0 +1,21 @@
+{
+  "name": "project-rock-paper-scissors",
+  "version": "1.0.0",
+  "description": "A browser-based Rock Paper Scissors game built with vanilla HTML, CSS, and JavaScript.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tolgafurat/project-rock-paper-scissors.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tolgafurat/project-rock-paper-scissors/issues"
+  },
+  "homepage": "https://github.com/tolgafurat/project-rock-paper-scissors#readme"
+}
